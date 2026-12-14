@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+- Typing and read receipts reach Photon again. Photon retired `POST /v1/projects/{id}/spaces/{spaceId}/typing` and `POST /v1/projects/{id}/messages/{messageId}/read`, so in 0.2.4 both failed: the gateway logged `photon: typing start failed` and `photon: read receipt failed`, and replies still went out. Typing now goes out through `sendMessage` with `{ "type": "typing", "active": true }` content (`false` to stop), and a read receipt marks the conversation read with `markSpaceRead`. iMessage answers that with 422 `OPERATION_UNAVAILABLE` until Photon supports it there, and the gateway logs it the same way.
+- Updated `@photon-ai/api` from `0.9.0` to `0.12.0`. Setup reads the gateway key's `apiKeyId` and `secret` from the flat `createProjectApiKey` response Photon documents, where 0.2.4 read `apiKey.apiKeyId`. Starting a conversation uses a fresh idempotency key on each call, and when `createOrGetSpace` answers 202 before the conversation exists, the send fails with "Photon is still creating this conversation; try again shortly."
+- The template's Railway deploy runs a prebuilt multi-arch image from `ghcr.io/photon-comm/openclaw-photon` instead of building on Railway, and the template has a square tile icon.
+
 ## 0.2.4
 
 - Updated `@photon-ai/api` from `0.6.0` to `0.9.0` so the Photon channel starts against the current Photon Beta API. `0.6.0` required `createdByAccountId`, `createdByActorId` and `createdByActorKind` in `GET /v1/projects/:id`, which Photon no longer returns, causing `getProject()` schema validation to fail at startup and setup to stop at `Invalid response for listProjects`. `0.9.0` also reads shared-line assignments by `id`, as Photon returns them, so setup shows the line it assigned and a send to someone with no saved conversation finds their line; with `0.8.0` both failed schema validation.
