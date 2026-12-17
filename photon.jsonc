@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "openclaw",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "title": "OpenClaw",
   "description": "A personal AI agent you text over iMessage, built on OpenClaw.",
   "icon": "./icon.svg",
@@ -49,7 +49,7 @@
     "railway": {
       "build": {
         "type": "image",
-        "image": "ghcr.io/photon-comm/openclaw-photon:sha-a5e03c8bc569@sha256:5a02c7f49e45caa6fcda4df5a4034f213128b11fbbe1b404fe61a0048603ea3f",
+        "image": "ghcr.io/photon-comm/openclaw-photon:sha-fd97d4f43648@sha256:15e90aac9c179fad4b30b4bfc35c656ce9e855a4df6f1fb1b607e446879418dc",
       },
       // OpenClaw's config, sessions, memory, workspace and Photon stream cursor live here.
       "volumes": [{ "mountPath": "/home/node/.openclaw", "sizeMB": 1024 }],
