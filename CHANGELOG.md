@@ -3,7 +3,7 @@
 ## 0.2.6
 
 - The Docker template uses `openai/gpt-5-mini` on OpenRouter by default. Set `OPENCLAW_MODEL` to choose a different model with tool calling.
-- OpenClaw introduces itself as an AI assistant on Photon. When asked which model it uses, it explains that the person who set it up chooses the model.
+- OpenClaw introduces itself as an AI assistant on Photon. When asked which model it uses, it explains that the person who set it up chooses the model, and it keeps the model ID to itself.
 
 ## 0.2.5
 
