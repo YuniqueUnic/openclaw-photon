@@ -29,9 +29,6 @@ RUN chmod 0755 /opt/template/entrypoint.sh /opt/template/configure.mjs \
 
 WORKDIR /app
 
-COPY docker/patch-model-identity.mjs /opt/template/patch-model-identity.mjs
-RUN node /opt/template/patch-model-identity.mjs
-
 ENV OPENCLAW_STATE_DIR=/home/node/.openclaw
 ENV OPENCLAW_NO_RESPAWN=1
 ENV NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache

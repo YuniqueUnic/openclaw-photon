@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- New Docker workspaces introduce OpenClaw on Photon and share documentation when asked. The image now uses OpenClaw’s original system prompt without patching the runtime.
+
 ## 0.2.6
 
 - The Docker template uses `openai/gpt-5-mini` on OpenRouter by default. Set `OPENCLAW_MODEL` to choose a different model with tool calling.
