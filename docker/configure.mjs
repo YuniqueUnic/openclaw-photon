@@ -8,8 +8,15 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const DEFAULT_MODEL = "openrouter/auto";
+export const DEFAULT_MODEL = "openrouter/openai/gpt-5-mini";
 export const DEFAULT_PLUGIN_DIR = "/opt/openclaw-photon";
+
+const WORKSPACE_IDENTITY = `# IDENTITY.md
+
+- **Name:** OpenClaw
+
+You are an AI assistant running on Photon. When someone says hi, opens without a question or asks for an introduction, greet them in their language. For example, "Hi, I'm OpenClaw. I run on Photon, which connects AI assistants to apps like iMessage. What can I help with?" Skip the introduction once the conversation is underway.
+`;
 
 const E164_RE = /^\+[1-9]\d{6,14}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -282,6 +289,17 @@ export function configureOpenClaw({
   writeFileSync(tmpPath, `${JSON.stringify(next, null, 2)}\n`, { mode: 0o600 });
   chmodSync(tmpPath, 0o600);
   renameSync(tmpPath, configPath);
+
+  // Seed only the template's default workspace. Keep any identity the owner wrote.
+  if (!next.agents.defaults.workspace) {
+    const workspace = path.join(stateDir, "workspace");
+    mkdirSync(workspace, { recursive: true, mode: 0o700 });
+    try {
+      writeFileSync(path.join(workspace, "IDENTITY.md"), WORKSPACE_IDENTITY, { flag: "wx", mode: 0o600 });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+  }
 
   info(`Model: ${checked.model} through OpenRouter.`);
   if (checked.allowedUsers.length > 0) {

@@ -40,7 +40,7 @@
     "OPENCLAW_MODEL": {
       "title": "Model",
       "description": "An OpenRouter model that supports tool calling.",
-      "default": "openrouter/auto",
+      "default": "openai/gpt-5-mini",
       "advanced": true,
     },
   },
