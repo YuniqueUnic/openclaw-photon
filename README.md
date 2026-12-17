@@ -210,6 +210,8 @@ The container validates these variables on every boot without printing secret va
 
 The `Dockerfile` pins the official `ghcr.io/openclaw/openclaw:2026.11.3` image by tag and multi-arch digest (matching `package.json`'s `openclaw.build.openclawVersion`). To upgrade OpenClaw, update the tag and digest together.
 
+The container seeds `workspace/IDENTITY.md` on first use and never overwrites an existing one. A volume created before 0.2.7 keeps its earlier identity text; delete that file and restart to get the current one.
+
 For Railway deploys, `hosts.railway.build` points to a prebuilt multi-arch (`linux/amd64`, `linux/arm64`) image on GitHub Container Registry (`ghcr.io/photon-comm/openclaw-photon`), pinned by tag and digest so Railway pulls it directly instead of rebuilding the `Dockerfile`. Pushes to `main` that change container inputs run `.github/workflows/docker.yml`, publish a new image index tagged `sha-` plus the first 12 characters of the commit, and print the pinned reference in the workflow Job Summary for updating `photon.jsonc`.
 
 ## Development
